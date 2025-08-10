@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Números de Lotería</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Generador de Combinaciones Únicas</h1>
+        <p>Sube tu archivo Excel (.xlsx) con los sorteos históricos. El programa generará una combinación de 5 números que no tenga 3, 4 o 5 coincidencias con ningún sorteo anterior.</p>
+
+        <input type="file" id="file-input" accept=".xlsx, .xls">
+        <label for="file-input" class="file-label">Seleccionar archivo Excel</label>
+        <span id="file-status"></span>
+
+        <button id="generate-btn" disabled>Generar Mi Combinación Única</button>
+         <button onclick="mostrarGuardadas()">Mostrar Guardadas</button>
+    <button onclick="borrarHistorial()">Borrar Historial</button>
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Buscando una combinación única... Esto puede tardar unos segundos.</p>
+        </div>
+
+        <div id="resultado">
+            </div>
+            <div id="historial">
+                </div>
+                
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
